@@ -1,0 +1,31 @@
+name: Check game catalog
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.html
+            /*/index.html
+            /README.md
+            /catalog.json
+            /.github/workflows/deploy.yml
+            /tools/
+            /tests/
+      - name: Test the catalog checker
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Check the game catalog
+        run: python3 -B tools/check_catalog.py
