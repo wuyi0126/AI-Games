@@ -2,6 +2,15 @@ name: Deploy games to Pages
 on:
   push:
     branches: [main]
+    # Changes to repository-only files have no effect on the published site.
+    paths-ignore:
+      - README.md
+      - SOURCES-SIX.md
+      - catalog.json
+      - 'tools/**'
+      - 'tests/**'
+      - .github/workflows/catalog.yml
+      - .github/workflows/deploy.yml
   workflow_dispatch:
 permissions:
   contents: read
