@@ -1,0 +1,102 @@
+{
+  "games": [
+    {
+      "id": "jimao",
+      "title": "几猫 3A 大作",
+      "entry": "几猫国产3A大作_V1.html",
+      "author": null,
+      "source": null,
+      "rights": "User-provided HTML. Redistribution rights unconfirmed.",
+      "dependencies": []
+    },
+    {
+      "id": "wusuo-shanmen",
+      "title": "雾锁山门",
+      "entry": "wusuo-shanmen/",
+      "author": "歸藏",
+      "source": "https://op7418.github.io/guizang-game-skill/",
+      "rights": "Upstream applies AGPL-3.0 to the skill documents and scripts on main. 歸藏 reserves all rights to the demo artwork, models, voice acting, music and text on gh-pages. Permission to redistribute the demo content is unconfirmed. See https://github.com/op7418/guizang-game-skill#许可",
+      "dependencies": []
+    },
+    {
+      "id": "turbo-tails",
+      "title": "Turbo Tails",
+      "entry": "turbo-tails/",
+      "author": "Peter Yang",
+      "source": "https://turbo-tails.vercel.app/",
+      "rights": "Original site credited in index.html. Redistribution rights unconfirmed.",
+      "dependencies": [
+        "Multiplayer uses the original external peer service."
+      ]
+    },
+    {
+      "id": "maad-maxxing",
+      "title": "MAAD MAXXING",
+      "entry": "maad-maxxing/",
+      "author": "Andrew Blumson",
+      "source": "https://maad-maxxing.vercel.app/",
+      "rights": "Original site credited in index.html. Redistribution rights unconfirmed.",
+      "dependencies": []
+    },
+    {
+      "id": "starry-nightrider",
+      "title": "Starry Nightrider",
+      "entry": "starry-nightrider/",
+      "author": "ebbyamir",
+      "source": "https://starrynightrider.com/",
+      "rights": "Original host listed in SOURCES-SIX.md. Redistribution rights unconfirmed.",
+      "dependencies": [
+        "Online features use external services."
+      ]
+    },
+    {
+      "id": "water-keeps",
+      "title": "What the Water Keeps",
+      "entry": "water-keeps/",
+      "author": "Kevin Ngo",
+      "source": "https://what-the-water-keeps.vercel.app/",
+      "rights": "Original host listed in SOURCES-SIX.md. Redistribution rights unconfirmed.",
+      "dependencies": [
+        "Some scene assets use a cross-origin fallback."
+      ]
+    },
+    {
+      "id": "evensong",
+      "title": "Evensong",
+      "entry": "evensong/",
+      "author": "Kevin Ngo",
+      "source": "https://evensong-phi.vercel.app/",
+      "rights": "Original host listed in SOURCES-SIX.md. Redistribution rights unconfirmed.",
+      "dependencies": []
+    },
+    {
+      "id": "cozy-lisbon",
+      "title": "Cozy Lisbon",
+      "entry": "cozy-lisbon/",
+      "author": "Gonçalo Canhoto",
+      "source": "https://cozylisbon.vercel.app/",
+      "rights": "Original host listed in SOURCES-SIX.md. Redistribution rights unconfirmed.",
+      "dependencies": []
+    },
+    {
+      "id": "cozy-bakery",
+      "title": "Cozy Bakery",
+      "entry": "cozy-bakery/",
+      "author": "Gonçalo Canhoto",
+      "source": "https://cozybakery.vercel.app/",
+      "rights": "Original host listed in SOURCES-SIX.md. Redistribution rights unconfirmed.",
+      "dependencies": [
+        "Online features use external services."
+      ]
+    },
+    {
+      "id": "tennis",
+      "title": "Tennis",
+      "entry": "tennis/",
+      "author": "Richard Davey",
+      "source": "https://tennis.sixfingerpunch.com/",
+      "rights": "Original host listed in SOURCES-SIX.md. Redistribution rights unconfirmed.",
+      "dependencies": []
+    }
+  ]
+}
