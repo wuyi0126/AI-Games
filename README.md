@@ -13,7 +13,7 @@ The game titles below link to files or directories in this repository. The autho
 | [Turbo Tails](./turbo-tails/) | [Peter Yang](https://turbo-tails.vercel.app/) | Multiplayer uses the original external peer service. |
 | [MAAD MAXXING](./maad-maxxing/) | [Andrew Blumson](https://maad-maxxing.vercel.app/) | Desktop recommended |
 | [Starry Nightrider](./starry-nightrider/) | [ebbyamir](https://starrynightrider.com/) | Online features use external services. |
-| [What the Water Keeps](./water-keeps/) | [Kevin Ngo](https://what-the-water-keeps.vercel.app/) | Some scene assets use a cross-origin fallback. |
+| [What the Water Keeps](./water-keeps/) | [Kevin Ngo](https://what-the-water-keeps.vercel.app/) | Some scenes need model data from the original host. |
 | [Evensong](./evensong/) | [Kevin Ngo](https://evensong-phi.vercel.app/) | Dark fantasy boss battle |
 | [Cozy Lisbon](./cozy-lisbon/) | [Gonçalo Canhoto](https://cozylisbon.vercel.app/) | Fly a plane over Lisbon. |
 | [Cozy Bakery](./cozy-bakery/) | [Gonçalo Canhoto](https://cozybakery.vercel.app/) | 1–4 players, mobile support. Online features use external services. |
@@ -37,5 +37,9 @@ python3 -B tools/check_catalog.py
 ```
 
 The [catalog workflow](./.github/workflows/catalog.yml) runs both checks on pull requests and pushes to main. It compares titles, relative paths and the literal copy commands used by the deployment script. Test gameplay and external services separately in a browser.
+
+What the Water Keeps reads 16 JSON tables directly from its original host over HTTPS. These tables are absent from the Pages bundle. The orchard and snow scenes share two of them. Other scene assets still try the local path first and can fall back to the original host on a 404. A local path check alone cannot verify the host's availability or cross-origin access.
+
+Run `node --test tests/water-keeps.test.mjs` with Node.js 24 to check the table request retries offline. The test uses simulated responses and requires the Water Keeps source directory.
 
 Updates limited to the catalog, documentation, checks or these workflow files do not redeploy the games. If a workflow-only change needs to go live, run the Pages workflow manually.

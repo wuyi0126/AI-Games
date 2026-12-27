@@ -284,8 +284,13 @@ export async function build(ctx, plan, shared) {
   // (assets/models/orchard/oldest_limbs.json, oldest_crown.json, limb_ends.json): nothing here is copied by hand.
   // The list of fields is at the top of this file and in docs/build/orchard/2-monument.md.
   {
-    const numbers = async (file) => { try { const r = await fetch('assets/models/orchard/' + file); return r.ok ? await r.json() : null; } catch (err) { return null; } };
-    const [nL, nC, nE] = await Promise.all([tree.limbs ? numbers('oldest_limbs.json') : null, tree.crown ? numbers('oldest_crown.json') : null, tree.ends ? numbers('limb_ends.json') : null]);
+    const HOSTED = 'https://what-the-water-keeps.vercel.app/assets/models/orchard/';
+    const numbers = async (url) => { try { const r = await fetch(url); return r.ok ? await r.json() : null; } catch (err) { return null; } };
+    const [nL, nC, nE] = await Promise.all([
+      tree.limbs ? numbers(HOSTED + 'oldest_limbs.json') : null,
+      tree.crown ? numbers('assets/models/orchard/oldest_crown.json') : null,
+      tree.ends ? numbers(HOSTED + 'limb_ends.json') : null,
+    ]);
     const at = (a) => new THREE.Vector3(a[0] + treeAt.x, a[1] + treeAt.y, a[2] + treeAt.z);         // the models stand at treeAt with no turn
     const Tr = shared.tree;
     Tr.at = treeAt.clone(); Tr.wood = tree; Tr.sway = sway; Tr.bare = Q.has('bare');
