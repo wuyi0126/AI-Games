@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <title>Starry Nightrider</title>
-    <meta name="description" content="Ride a bicycle through Van Gogh’s The Starry Night: collect the orbs, carry them to the steeple, and post your score." />
+    <meta name="description" content="Ride a bicycle through Van Gogh’s The Starry Night: collect the orbs, carry them to the steeple, and track your best rides in this browser." />
     <link rel="canonical" href="https://starrynightrider.com/" />
     <meta name="theme-color" content="#0b1a5c" />
     <!-- what a link to the game looks like when it is shared -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Starry Nightrider" />
     <meta property="og:title" content="Starry Nightrider" />
-    <meta property="og:description" content="Ride a bicycle through Van Gogh’s The Starry Night: collect the orbs, carry them to the steeple, and post your score." />
+    <meta property="og:description" content="Ride a bicycle through Van Gogh’s The Starry Night: collect the orbs, carry them to the steeple, and track your best rides in this browser." />
     <meta property="og:url" content="https://starrynightrider.com/" />
     <meta property="og:image" content="https://starrynightrider.com/og-painting.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -20,13 +20,23 @@
     <meta property="og:image:alt" content="The swirling sky, cypress and village of The Starry Night, brought to life as a town you can ride through." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Starry Nightrider" />
-    <meta name="twitter:description" content="Ride a bicycle through Van Gogh’s The Starry Night: collect the orbs, carry them to the steeple, and post your score." />
+    <meta name="twitter:description" content="Ride a bicycle through Van Gogh’s The Starry Night: collect the orbs, carry them to the steeple, and track your best rides in this browser." />
     <meta name="twitter:image" content="https://starrynightrider.com/og-painting.jpg" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1a5c'/%3E%3Ccircle cx='40' cy='24' r='15' fill='%23ffd94a'/%3E%3Ccircle cx='33' cy='21' r='13' fill='%230b1a5c'/%3E%3Cpath d='M6 46c10-10 18 6 28-2s14-6 24 2' stroke='%237fb6ff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="/AI-Games/starry-nightrider/assets/index-BY2CcXjY.js"></script>
+    <script type="module" crossorigin src="/AI-Games/starry-nightrider/assets/index-BY2CcXjY.js?v=local-board-1"></script>
     <link rel="modulepreload" crossorigin href="/AI-Games/starry-nightrider/assets/kit-DsD4Rc8o.js">
     <link rel="modulepreload" crossorigin href="/AI-Games/starry-nightrider/assets/hails-DeolUH4Z.js">
     <link rel="stylesheet" crossorigin href="/AI-Games/starry-nightrider/assets/index-DHKFK6Tp.css">
+    <style>
+      /* Leave space for the Pages link and keep a wrapping storage notice above the list. */
+      #board { grid-template: minmax(0, 1fr) / minmax(0, 1fr); padding: 46px 12px 12px; }
+      #board .card { max-width: 100%; max-height: min(100%, 760px); overflow-y: auto; }
+      #board .card > :not(#board-list) { flex-shrink: 0; }
+      #board-list .pts { margin-left: auto; }
+      @media (max-height: 460px) {
+        #board .card { gap: 6px; padding: 12px 16px; }
+      }
+    </style>
   </head>
   <body>
     <canvas id="gl"></canvas>
@@ -41,7 +51,7 @@
         <h1>Starry Nightrider</h1>
         <p class="sub">after Vincent van Gogh &middot; <em>The Starry Night</em>, 1889</p>
         <button id="enter" type="button">Step into the painting</button>
-        <button id="open-board" type="button">Leaderboard</button>
+        <button id="open-board" type="button">Local scores</button>
       </div>
       <a id="handle" href="https://x.com/ebbyamir" target="_blank" rel="noopener">@ebbyamir</a>
     </div>
@@ -111,21 +121,16 @@
       <div id="toast"></div>
     </div>
 
-    <!-- the leaderboard: the score just ridden, a field for an X handle, the table -->
+    <!-- Local scores for completed rides in this browser. -->
     <div id="board" class="hidden">
       <div class="card">
-        <h2 id="board-title">Leaderboard</h2>
+        <h2 id="board-title">Local scores</h2>
         <div id="board-you">
           <p class="score">Your score <strong id="board-score">0</strong></p>
-          <form id="board-form" autocomplete="off">
-            <label for="board-handle">@</label>
-            <input id="board-handle" name="handle" maxlength="16" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="your X handle" />
-            <button id="board-post" type="submit">Post score</button>
-          </form>
         </div>
-        <p id="board-msg"></p>
+        <p id="board-msg" role="status"></p>
         <ol id="board-list"></ol>
-        <p id="board-empty" class="hidden">Nobody has posted a score yet. Be the first.</p>
+        <p id="board-empty" class="hidden">Finish a ride to see your score here.</p>
         <p id="board-count"></p>
         <div class="row">
           <button id="board-again" type="button">Ride again</button>
@@ -178,5 +183,5 @@
     <div id="loading"><div class="pulse"></div><span>mixing the paint…</span></div>
     <div id="fatal" class="hidden"></div>
 
-  <div style="position:fixed;top:8px;left:8px;z-index:2147483647;font:12px/1.5 system-ui;background:#111d;color:#fff;padding:6px 10px;border-radius:6px"><a href="../" style="color:#a8f3d9">← 游戏大厅</a><span style="margin-left:8px">单机主体由本站托管；在线服务仍依赖原作者服务器。</span></div></body>
+  <div style="position:fixed;top:8px;left:8px;z-index:2147483647;font:12px/1.5 system-ui;background:#111d;color:#fff;padding:6px 10px;border-radius:6px"><a href="../" style="color:#a8f3d9">← 游戏大厅</a><span style="margin-left:8px">本机成绩榜 · 联机和聊天依赖原站</span></div></body>
 </html>

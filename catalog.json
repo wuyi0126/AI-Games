@@ -46,7 +46,7 @@
       "source": "https://starrynightrider.com/",
       "rights": "Original host listed in SOURCES-SIX.md. Redistribution rights unconfirmed.",
       "dependencies": [
-        "Online features use external services."
+        "Live riders and chat use external services. Scores stay in the current browser."
       ]
     },
     {
@@ -86,7 +86,7 @@
       "source": "https://cozybakery.vercel.app/",
       "rights": "Original host listed in SOURCES-SIX.md. Redistribution rights unconfirmed.",
       "dependencies": [
-        "Online features use external services."
+        "Online rooms use external signaling and STUN. Players can request relay settings from the original site for one attempt."
       ]
     },
     {
