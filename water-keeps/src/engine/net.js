@@ -23,6 +23,17 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const note = (what) => { if (what && !missed.includes(what)) missed.push(what); };
 const later = (status) => status === 408 || status === 425 || status === 429 || status >= 500;
 
+// These model tables live only on the original host. Their direct GETs need
+// the same retries and whole-body reads they had through the Pages 404 fallback.
+const hostedTables = new Set([
+  'orchard/oldest_limbs', 'orchard/limb_ends', 'orchard/lobes',
+  'town/clock_movement', 'town/hour_ring',
+  'theatre/beech_sprays', 'theatre/mound', 'theatre/tree_chandelier',
+  'theatre/parterre_points', 'theatre/chair_points',
+  'sea/reef_try',
+  'snow/oldest_snow', 'snow/bridge', 'snow/cliff', 'snow/birch', 'snow/plain',
+].map(name => 'https://what-the-water-keeps.vercel.app/assets/models/' + name + '.json'));
+
 /** With no connection at all, wait for it to come back (25 s at most) rather than ask into the dark. */
 function connection(ms = 25000) {
   if (typeof navigator === 'undefined' || navigator.onLine !== false) return Promise.resolve();
@@ -57,10 +68,12 @@ if (typeof window !== 'undefined' && typeof window.fetch === 'function' && !wind
     let url = null;
     try { url = new URL(typeof input === 'string' ? input : (input && input.url) || String(input), location.href); } catch (err) { /* not an address we can read: left alone */ }
     const method = String((init && init.method) || (input && typeof input === 'object' && input.method) || 'GET').toUpperCase();
-    if (!url || method !== 'GET' || url.origin !== location.origin) return plain(input, init);
+    if (!url || method !== 'GET') return plain(input, init);
+    const local = url.origin === location.origin;
+    if (!local && !hostedTables.has(url.href)) return plain(input, init);
     // (the page asked for the first place's files all at once, before any of this was loaded: index.html, "the
     //  opening". One of those is handed over here, with no second asking; if it did not come, it is asked for now)
-    const ahead = window.__first && window.__first.take(url.href);
+    const ahead = local && window.__first && window.__first.take(url.href);
     if (ahead) return ahead.then((got) => (got ? new Response(got.body, { status: 200, statusText: 'OK', headers: got.type ? { 'content-type': got.type } : {} }) : window.fetch(input, init)));
     return again(async () => {
       const r = await plain(input, init);

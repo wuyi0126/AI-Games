@@ -20,6 +20,7 @@ import { removeStandIn } from '../../engine/modules.js';
 import { at, house, dev } from './lib.js';
 
 const M = 'models/theatre/';
+const HOSTED = 'https://what-the-water-keeps.vercel.app/assets/' + M;
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 // ================================================================================================ surfaces
@@ -256,7 +257,7 @@ export async function build(ctx, plan, shared) {
   const { kit } = ctx, H = house(ctx, plan, shared), show = shared.show || { c: -1 };
   const only = (dev.get('kf') || '').split(',').filter(Boolean), want = (k) => !only.length || only.includes(k);
   const rnd = ctx.rng(3402);
-  const PTS = await fetch('assets/' + M + 'parterre_points.json').then((r) => r.json()).catch(() => ({}));
+  const PTS = (await fetch(HOSTED + 'parterre_points.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)) || {};
   const K = shared.kitFloor = { bays: [], piers: [], perches: [], points: PTS };
   if (dev.second && shared.house && shared.house.U.uLanternK && shared.house.U.uWarmP) { EDGE.uKfLanK = shared.house.U.uLanternK; EDGE.uKfWarmP = shared.house.U.uWarmP; }      // (the water's edge reads the house's own lantern numbers: see EDGE)
   const SW = await loadSwatches(plan.kitFloor.art.swatches);
@@ -383,7 +384,7 @@ export async function build(ctx, plan, shared) {
     c: [],
   };
   // the places a chair model names (chair_points.json, written by chair.py), from Blender's axes to the ride's
-  const CP = await fetch('assets/' + M + 'chair_points.json').then((r) => r.json()).catch(() => ({}));
+  const CP = (await fetch(HOSTED + 'chair_points.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)) || {};
   const rideXYZ = ([x, y, z]) => [x, z, -y];
   const chairPts = (v) => { const pt = CP['chair_' + v] || {}; return { seat: rideXYZ(pt.seat || [0, -0.03, 0.066]), back: rideXYZ(pt.back_top || [0, 0.29, 0.54]) }; };
   // THE BOX THE SKY LEANS ON (plan.kitFloor.leaning: the left side, bay 10): a piece of the painted dome leans on its rail from outside, its upper

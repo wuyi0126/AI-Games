@@ -57,7 +57,7 @@
       "source": "https://what-the-water-keeps.vercel.app/",
       "rights": "Original host listed in SOURCES-SIX.md. Redistribution rights unconfirmed.",
       "dependencies": [
-        "Some scene assets use a cross-origin fallback."
+        "Sixteen scene model tables load from the original host. Other scene assets may use a cross-origin fallback."
       ]
     },
     {

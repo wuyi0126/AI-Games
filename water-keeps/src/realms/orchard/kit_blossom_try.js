@@ -410,7 +410,7 @@ export async function build(ctx, plan, shared) {
   const [atlas, cut, sizes] = await Promise.all([
     ctx.tex(`art/orchard/${SPRAYART}.webp`),
     fetch(`assets/art/orchard/${SPRAYART}.json`).then((r) => { if (!r.ok) throw new Error('sprays.json: ' + r.status); return r.json(); }),
-    fetch('assets/' + DIR + 'lobes.json').then((r) => { if (!r.ok) throw new Error('lobes.json: ' + r.status); return r.json(); }),
+    fetch('https://what-the-water-keeps.vercel.app/assets/' + DIR + 'lobes.json').then((r) => { if (!r.ok) throw new Error('lobes.json: ' + r.status); return r.json(); }),
   ]);
   const CELL = cut.cell;                                         // metres to a cell of the cards' picture, at a spray's own size
   const SIZE = Array.from({ length: 12 }, (_, i) => sizes[`lobe_${String(i + 1).padStart(2, '0')}`].size);      // [x, y, z] of each unit shape, about its own middle

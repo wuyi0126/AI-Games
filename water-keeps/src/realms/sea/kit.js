@@ -1098,7 +1098,7 @@ export async function build(ctx, plan, shared) {
   const reefTufts = [], reefGeo = {}, reefPart = [];
   rocks.reefPools = []; rocks.reefKnobs = [];
   {
-    const spec = await json(`assets/models/sea/${REEF}.json`), V = (spec && spec.variants) || {};
+    const spec = await json(`https://what-the-water-keeps.vercel.app/assets/models/sea/${REEF}.json`), V = (spec && spec.variants) || {};
     const Wk = P.wreck, wa = kit.at(Wk.stern[0], Wk.stern[1]), wb = kit.at(Wk.stem[0], Wk.stem[1]), wturn = Math.atan2(-(wb.z - wa.z), wb.x - wa.x);
     for (const v of ['c', 'd']) reefList.push({ v, x: (wa.x + wb.x) / 2, z: (wa.z + wb.z) / 2, turn: wturn, sx: 1, sz: 1, wreck: true });      // (the wreck's own frame: +X from her stern to her stem, as heroes_b.js lays her)
     const p = kit.at(233, 15); reefList.push({ v: 'b', x: p.x, z: p.z, turn: path.at(233).heading + 1.2, sx: 1.12, sz: 1.14 });
