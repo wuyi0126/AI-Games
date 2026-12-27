@@ -35,13 +35,10 @@ export async function showGrips(ctx, hideKit) {
   const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.02, 32), new THREE.MeshBasicMaterial({ color: 0xff8030, transparent: true, opacity: 0.6 })); disc.rotation.x = Math.PI / 2; disc.position.z = 0.03; sh.add(disc);
   const up = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.31, 0.03), mat(0xffffff)); up.position.set(0, 0.155, 0.05); sh.add(up);
   if (hideKit) {
-    // Fades and sword pickups reset visibility. Keep the debug overlay alone after restarts, too.
-    const hide = () => {
-      ctx.player.kit.sword.object.visible = false;
-      ctx.player.kit.shield.object.visible = false;
-      ctx.boss.kit.sword.object.visible = false;
-    };
-    hide();
-    ctx.gfx.onBeforeRender(hide);
+    // Fades and sword pickups reset the roots' visibility. Hide their meshes too, including in the shadow pass.
+    for (const { object } of [ctx.player.kit.sword, ctx.player.kit.shield, ctx.boss.kit.sword]) {
+      object.visible = false;
+      object.traverse((node) => { if (node.isMesh) node.visible = false; });
+    }
   }
 }
