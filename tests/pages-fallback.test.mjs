@@ -469,3 +469,9 @@ test('the bakery bundle routes the lobby, invitations and shared keyboard throug
     'this.since>16e3&&this.fail({type:`nat`})']) assert.ok(game.includes(call), call);
   assert.ok(!/\/api\/ice|console\.warn\(`net:/.test(game));
 });
+
+test('the debug view exposes only a room summary, never a peer or its settings', () => {
+  const game = bundle('cozy-bakery');
+  const getter = game.match(/get net\(\)\{return (.*?)\},get scale\(/);
+  assert.equal(getter?.[1], '{status:Q.status,role:Q.role,count:Q.count,relay:!!Q.relay}');
+});
